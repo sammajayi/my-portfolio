@@ -54,7 +54,6 @@ export const metadata: Metadata = {
       { url: "/images/favicon_io/favicon.ico" },
     ],
     apple: "/images/favicon_io/apple-touch-icon.png",
-    shortcut: "/images/samuelajayi.svg",
   },
   openGraph: {
     title: SITE_TITLE,
@@ -64,8 +63,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/samuelajayi.png",
-        width: 1200,
-        height: 630,
+        width: 1000,
+        height: 600,
         alt: "Samuel Ajayi",
         type: "image/png",
       },
@@ -100,7 +99,7 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_TITLE,
   url: SITE_URL,
-  jobTitle: "Frontend & Smart Contract Developer",
+  jobTitle: "Software Engineer",
   description: SITE_DESCRIPTION,
   image: `${SITE_URL}/images/samuelajayi.png`,
   sameAs: [
@@ -108,6 +107,16 @@ const personJsonLd = {
     "https://twitter.com/sammajayi",
     "https://linkedin.com/in/sammajayi",
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_TITLE,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+  author: { "@type": "Person", name: SITE_TITLE, url: SITE_URL },
 };
 
 export default function RootLayout({
@@ -121,6 +130,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <a
           href="#main"
