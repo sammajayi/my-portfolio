@@ -1,21 +1,6 @@
 import Link from "next/link";
 import type { UnifiedPost } from "@/lib/fetchPosts";
-
-const sourceStyles: Record<UnifiedPost["source"], string> = {
-  sanity: "bg-black text-white",
-  hashnode: "bg-[#5b8aff] text-white",
-  devto: "bg-white text-black ring-1 ring-black/10",
-  substack: "bg-[#ff6719] text-white",
-  medium: "bg-[#000000] text-white ring-1 ring-white/10",
-};
-
-const sourceLabels: Record<UnifiedPost["source"], string> = {
-  sanity: "Sanity",
-  hashnode: "Hashnode",
-  devto: "Dev.to",
-  substack: "Substack",
-  medium: "Medium",
-};
+import { sourceLabels, sourceStyles } from "@/lib/postSources";
 
 type PostCardProps = {
   post: UnifiedPost;
@@ -32,7 +17,7 @@ function Highlight({ text, query }: { text: string; query?: string }) {
     <>
       {parts.map((part, index) =>
         part.toLowerCase() === query.trim().toLowerCase() ? (
-          <mark key={`${part}-${index}`} className="rounded bg-bright-marine/15 px-1 text-black">
+          <mark key={`${part}-${index}`} className="rounded bg-bright-marine/15 px-1 text-foreground">
             {part}
           </mark>
         ) : (
@@ -70,7 +55,7 @@ export default function PostCard({ post, query }: PostCardProps) {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold leading-snug text-black transition-colors group-hover:text-bright-marine text-balance">
+          <h2 className="text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-bright-marine text-balance">
             <Highlight text={post.title} query={query} />
           </h2>
           <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
@@ -82,7 +67,7 @@ export default function PostCard({ post, query }: PostCardProps) {
           {post.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="rounded border border-alabaster-grey bg-ghost-white px-2 py-1 text-xs text-black"
+              className="rounded border border-alabaster-grey bg-background px-2 py-1 text-xs text-foreground"
             >
               <Highlight text={tag} query={query} />
             </span>
@@ -93,7 +78,7 @@ export default function PostCard({ post, query }: PostCardProps) {
   );
 
   return (
-    <article className="group overflow-hidden rounded-lg border border-alabaster-grey bg-white shadow-sm transition-[transform,border-color,box-shadow] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 hover:border-bright-marine/40 hover:shadow-xl hover:shadow-black/5">
+    <article className="group overflow-hidden rounded-lg border border-alabaster-grey bg-surface shadow-sm transition-[transform,border-color,box-shadow] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 hover:border-bright-marine/40 hover:shadow-xl hover:shadow-black/5">
       <Link href={href} className="block h-full focus-visible:outline-offset-[-2px]">
         {cardContent}
       </Link>

@@ -17,7 +17,7 @@ export default function SearchBar({ value, onChange }: SearchBarProps) {
         autoComplete="off"
         spellCheck={false}
         placeholder="Search title, excerpt, or tags…"
-        className="h-12 w-full rounded-md border border-alabaster-grey bg-white px-4 text-sm text-black outline-none transition-colors placeholder:text-muted/70 focus-visible:border-bright-marine focus-visible:ring-4 focus-visible:ring-[var(--ring)]"
+        className="h-12 w-full rounded-md border border-alabaster-grey bg-surface px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus-visible:border-bright-marine focus-visible:ring-4 focus-visible:ring-[var(--ring)]"
       />
     </label>
   );

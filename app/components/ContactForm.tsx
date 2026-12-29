@@ -6,7 +6,7 @@ import { Mail02Icon } from "hugeicons-react";
 const CONTACT_EMAIL = "samuelajayi554@gmail.com";
 
 const fieldClass =
-  "w-full rounded border border-alabaster-grey bg-white px-4 py-2.5 text-sm text-black placeholder:text-muted/60 transition-colors focus-visible:border-bright-marine focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-marine";
+  "w-full rounded border border-alabaster-grey bg-surface px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 transition-colors focus-visible:border-bright-marine focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-marine";
 
 // No backend is wired up yet, so submitting opens the visitor's mail client
 // with the message pre-filled instead of pretending it was sent.
@@ -57,7 +57,7 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="inline-flex items-center gap-2 rounded bg-bright-marine px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-black"
+        className="inline-flex items-center gap-2 rounded bg-bright-marine px-5 py-2.5 text-sm font-semibold text-background shadow-sm transition-colors hover:bg-foreground"
       >
         <span>Send Message</span>
         <Mail02Icon size={16} aria-hidden="true" />

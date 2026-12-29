@@ -25,8 +25,8 @@ export default function FilterBar({
             aria-pressed={!selectedTag}
             className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               selectedTag
-                ? "border border-alabaster-grey bg-white text-black hover:border-bright-marine hover:text-bright-marine"
-                : "bg-bright-marine text-white"
+                ? "border border-alabaster-grey bg-surface text-foreground hover:border-bright-marine hover:text-bright-marine"
+                : "bg-bright-marine text-background"
             }`}
           >
             All
@@ -39,8 +39,8 @@ export default function FilterBar({
               aria-pressed={selectedTag === tag}
               className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 selectedTag === tag
-                  ? "bg-bright-marine text-white"
-                  : "border border-alabaster-grey bg-white text-black hover:border-bright-marine hover:text-bright-marine"
+                  ? "bg-bright-marine text-background"
+                  : "border border-alabaster-grey bg-surface text-foreground hover:border-bright-marine hover:text-bright-marine"
               }`}
             >
               {tag}
@@ -56,7 +56,7 @@ export default function FilterBar({
             type="button"
             onClick={() => onTagChange("")}
             aria-label={`Remove filter ${selectedTag}`}
-            className="rounded bg-black px-2 py-1 text-xs font-semibold text-white transition-colors hover:bg-bright-marine"
+            className="rounded bg-foreground px-2 py-1 text-xs font-semibold text-background transition-colors hover:bg-bright-marine"
           >
             {selectedTag} ×
           </button>

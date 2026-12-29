@@ -9,7 +9,7 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function WinsPage() {
   return (
-    <div className="min-h-screen bg-ghost-white text-black">
+    <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto w-full max-w-2xl px-6 pb-6 pt-10 sm:px-8 sm:pt-16">
         <div className="flex justify-between items-center">
           <BlurFade delay={BLUR_FADE_DELAY}>
@@ -37,7 +37,7 @@ export default function WinsPage() {
                   href={win.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-white p-4 transition-colors hover:border-bright-marine/40"
+                  className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4 transition-colors hover:border-bright-marine/40"
                 >
                 <div className="flex items-center gap-3 min-w-0">
                   <h3 className="text-sm font-semibold text-foreground group-hover:text-bright-marine transition-colors truncate">
@@ -48,7 +48,7 @@ export default function WinsPage() {
                 <ArrowRight02Icon size={16} aria-hidden="true" className="shrink-0 text-muted group-hover:text-bright-marine transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
                 </a>
               ) : (
-                <div className="flex items-center justify-between rounded-lg border border-alabaster-grey bg-white p-4">
+                <div className="flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <h3 className="text-sm font-semibold text-foreground transition-colors truncate">
                     {win.title}

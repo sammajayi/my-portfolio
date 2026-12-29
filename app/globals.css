@@ -1,27 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark theme — variable names are semantic to usage, not literal color names */
-  --black: #f0efefff;             /* foreground / primary text (light on dark) */
-  --bright-marine: #4da8ffff;     /* accent — brightened for dark backgrounds */
+  /* Dark theme. Tokens are named by role; Tailwind's black/white keep their real values. */
+  --background: #0d0d0d;
+  --foreground: #f0efef;
+  --bright-marine: #4da8ff;       /* accent, brightened for dark backgrounds */
   --alabaster-grey: rgba(255, 255, 255, 0.1); /* subtle border */
-  --ghost-white: #0d0d0dff;       /* page background (near-black) */
-  --white: #161616ff;             /* card / surface background */
-  --background: var(--ghost-white);
-  --foreground: var(--black);
   --muted: #a1a1aaff;             /* secondary text */
-  --surface: var(--white);
+  --surface: #161616;            /* card background */
   --surface-soft: #1f1f1fff;
   --accent: var(--bright-marine);
   --ring: rgba(77, 168, 255, 0.24);
 }
 
 @theme inline {
-  --color-black: var(--black);
   --color-bright-marine: var(--bright-marine);
   --color-alabaster-grey: var(--alabaster-grey);
-  --color-ghost-white: var(--ghost-white);
-  --color-white: var(--white);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -40,7 +34,7 @@ body {
 
 ::selection {
   background: var(--bright-marine);
-  color: var(--white);
+  color: var(--background);
 }
 
 a {
@@ -142,8 +136,9 @@ main {
 .article-content pre {
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: var(--black);
-  color: var(--white);
+  border: 1px solid var(--alabaster-grey);
+  background: var(--surface);
+  color: var(--foreground);
   padding: 1rem;
   line-height: 1.7;
 }

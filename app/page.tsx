@@ -19,7 +19,7 @@ export default async function Home() {
         <p className="text-3xl font-bold text-muted mb-2">
           hey, I&apos;m Samuel.
         </p>
-        <h1 className="text-4xl font-bold tracking-tight text-black sm:text-5xl mb-6">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
           <TypewriterEffect />
         </h1>
         <div className="space-y-4 text-base leading-7 text-muted max-w-lg mt-6">

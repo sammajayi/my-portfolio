@@ -3,25 +3,10 @@ import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
 import { fetchPostBySlug } from "@/lib/fetchPosts";
+import { sourceLabels, sourceStyles } from "@/lib/postSources";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
-};
-
-const sourceLabels: Record<string, string> = {
-  sanity: "Sanity",
-  hashnode: "Hashnode",
-  devto: "Dev.to",
-  substack: "Substack",
-  medium: "Medium",
-};
-
-const sourceStyles: Record<string, string> = {
-  sanity: "bg-black text-white",
-  hashnode: "bg-[#2962ff] text-white",
-  devto: "bg-white text-black ring-1 ring-black/10",
-  substack: "bg-[#ff6719] text-white",
-  medium: "bg-black text-white",
 };
 
 export const revalidate = 60;
@@ -118,14 +103,14 @@ export default async function PostPage({ params }: PostPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-ghost-white text-black">
+    <main className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
       />
       <article className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/blog" className="text-sm font-semibold text-bright-marine hover:text-black">
+          <Link href="/blog" className="text-sm font-semibold text-bright-marine hover:text-foreground">
             Back to blog
           </Link>
           {isExternal ? (
@@ -171,12 +156,12 @@ export default async function PostPage({ params }: PostPageProps) {
           </div>
         ) : post.contentHtml ? (
           <div
-            className="article-content mt-10 max-w-none text-base leading-8 text-black"
+            className="article-content mt-10 max-w-none text-base leading-8 text-foreground"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         ) : isExternal ? (
-          <div className="mt-10 rounded-lg border border-alabaster-grey bg-white p-6">
-            <h2 className="text-xl font-semibold text-black">Full article not available here yet</h2>
+          <div className="mt-10 rounded-lg border border-alabaster-grey bg-surface p-6">
+            <h2 className="text-xl font-semibold text-foreground">Full article not available here yet</h2>
             <p className="mt-3 text-muted">
               This source is not exposing a clean full article body to the app. Access the article{" "}
               <a

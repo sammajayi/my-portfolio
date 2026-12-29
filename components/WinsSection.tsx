@@ -31,7 +31,7 @@ export default function WinsSection() {
                 href={win.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-white p-4 transition-colors hover:border-bright-marine/40"
+                className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4 transition-colors hover:border-bright-marine/40"
               >
               <div className="flex items-center gap-3 min-w-0">
                 <h3 className="text-sm font-semibold text-foreground group-hover:text-bright-marine transition-colors truncate">
@@ -42,7 +42,7 @@ export default function WinsSection() {
               <ArrowRight02Icon size={16} aria-hidden="true" className="shrink-0 text-muted group-hover:text-bright-marine transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
               </a>
             ) : (
-              <div className="flex items-center justify-between rounded-lg border border-alabaster-grey bg-white p-4">
+              <div className="flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4">
               <div className="flex items-center gap-3 min-w-0">
                 <h3 className="text-sm font-semibold text-foreground transition-colors truncate">
                   {win.title}
@@ -57,7 +57,7 @@ export default function WinsSection() {
 
       <BlurFade delay={BLUR_FADE_DELAY * 16}>
         <div className="flex justify-center mt-6">
-          <Link href="/wins" className="inline-flex items-center gap-1.5 rounded-lg bg-bright-marine text-white px-4 py-2 text-sm font-medium transition-colors hover:bg-bright-marine/80">
+          <Link href="/wins" className="inline-flex items-center gap-1.5 rounded-lg bg-bright-marine text-background px-4 py-2 text-sm font-medium transition-colors hover:bg-bright-marine/80">
             View All Wins
             <ArrowRight02Icon size={14} aria-hidden="true" className="transform -rotate-45" />
           </Link>
