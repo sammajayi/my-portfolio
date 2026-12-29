@@ -22,14 +22,21 @@
   --color-surface: var(--surface);
   --color-surface-soft: var(--surface-soft);
   --color-accent: var(--accent);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: var(--font-geist), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2 {
+    @apply font-display;
+  }
 }
 
 ::selection {
@@ -148,7 +155,7 @@ main {
   background: var(--surface-soft);
   color: var(--foreground);
   padding: 0.1rem 0.3rem;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  @apply font-mono;
   font-size: 0.9em;
 }
 

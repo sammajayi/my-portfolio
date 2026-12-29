@@ -16,7 +16,7 @@ export default async function Home() {
     <div className="mx-auto max-w-2xl px-6 py-12 pb-36 sm:px-8 space-y-24">
       {/* Hero */}
       <section id="hero" className="pt-12 sm:pt-20">
-        <p className="text-3xl font-bold text-muted mb-2">
+        <p className="font-display text-3xl font-bold text-muted mb-2">
           hey, I&apos;m Samuel.
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
