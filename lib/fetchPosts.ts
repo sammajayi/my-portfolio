@@ -129,6 +129,7 @@ const sanityPostBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
 function cleanText(value: unknown): string {
   return String(value || "")
     .replace(/<[^>]*>/g, "")
+    .replace(/\\n/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

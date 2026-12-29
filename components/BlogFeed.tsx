@@ -13,9 +13,17 @@ type BlogFeedProps = {
 
 export default function BlogFeed({ posts }: BlogFeedProps) {
   const params = useSearchParams();
-  const [searchInput, setSearchInput] = useState(params.get("q") ?? "");
-  const [query, setQuery] = useState((params.get("q") ?? "").trim());
-  const [selectedTag, setSelectedTag] = useState(params.get("tag") ?? "");
+  return <BlogFeedView posts={posts} initialQuery={params.get("q") ?? ""} initialTag={params.get("tag") ?? ""} />;
+}
+
+export function BlogFeedView({
+  posts,
+  initialQuery = "",
+  initialTag = "",
+}: BlogFeedProps & { initialQuery?: string; initialTag?: string }) {
+  const [searchInput, setSearchInput] = useState(initialQuery);
+  const [query, setQuery] = useState(initialQuery.trim());
+  const [selectedTag, setSelectedTag] = useState(initialTag);
 
   // Keep filters in the URL so views can be shared and survive back/forward.
   useEffect(() => {

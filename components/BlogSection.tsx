@@ -1,12 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import type { UnifiedPost } from "@/lib/fetchPosts";
-import { sourceLabels, sourceStyles } from "@/lib/postSources";
-import BlurFade from "@/components/BlurFade";
-import { ArrowRight02Icon } from "hugeicons-react";
+import { isOffsite, postHref, sourceLabels } from "@/lib/postSources";
 
-const BLUR_FADE_DELAY = 0.04;
+const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default function BlogSection({ posts }: { posts: UnifiedPost[] }) {
   const recentPosts = posts.slice(0, 4);
@@ -14,51 +10,32 @@ export default function BlogSection({ posts }: { posts: UnifiedPost[] }) {
 
   return (
     <section id="blog" className="scroll-mt-24">
-      <BlurFade delay={BLUR_FADE_DELAY * 9}>
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-8">
-          <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm font-medium">
-            Blog
-          </div>
-          <p className="text-muted text-sm max-w-md">
-            My thoughts on everything.
-          </p>
-        </div>
-      </BlurFade>
-
-      <div className="flex flex-col gap-y-2 border-t border-alabaster-grey pt-4">
-        {recentPosts.map((post, id) => (
-          <BlurFade key={`${post.source}-${post.id}`} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+      <h2 className="mb-6 text-2xl font-bold">Blog</h2>
+      <ul className="space-y-3">
+        {recentPosts.map((post) => (
+          <li key={`${post.source}-${post.id}`}>
             <Link
-              href={`/blog/${encodeURIComponent(post.slug)}`}
-              className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4 transition-all hover:border-bright-marine/40 hover:bg-surface-soft"
+              href={postHref(post)}
+              {...(isOffsite(post) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group block rounded py-2"
             >
-              <div className="flex flex-col gap-1 min-w-0">
-                <div className="flex items-center gap-2 text-xs text-muted">
-                  <span className={`rounded px-1.5 py-0.5 font-semibold text-[10px] ${sourceStyles[post.source]}`}>
-                    {sourceLabels[post.source]}
-                  </span>
-                  <time dateTime={post.date}>
-                    {new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(new Date(post.date))}
-                  </time>
-                </div>
-                <h3 className="text-sm font-semibold text-foreground group-hover:text-bright-marine transition-colors truncate">
-                  {post.title}
-                </h3>
-              </div>
-              <ArrowRight02Icon size={16} className="shrink-0 text-muted group-hover:text-bright-marine transition-all group-hover:translate-x-1" />
+              <h3 className="text-lg font-semibold leading-snug text-foreground underline-offset-4 group-hover:underline">
+                {post.title}
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+                {isOffsite(post) ? `, opens on ${sourceLabels[post.source]}` : `, from ${sourceLabels[post.source]}`}
+              </p>
             </Link>
-          </BlurFade>
+          </li>
         ))}
-      </div>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 12}>
-        <div className="flex justify-center mt-6">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium transition-colors hover:bg-foreground/80">
-            View All Posts
-            <ArrowRight02Icon size={14} className="transform -rotate-45" />
-          </Link>
-        </div>
-      </BlurFade>
+      </ul>
+      <Link
+        href="/blog"
+        className="mt-4 inline-flex min-h-11 items-center rounded text-base font-semibold text-foreground underline hover:text-muted"
+      >
+        See all posts
+      </Link>
     </section>
   );
 }

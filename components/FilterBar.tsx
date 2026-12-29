@@ -23,7 +23,7 @@ export default function FilterBar({
             type="button"
             onClick={() => onTagChange("")}
             aria-pressed={!selectedTag}
-            className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+            className={`min-h-11 min-w-11 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               selectedTag
                 ? "border border-alabaster-grey bg-surface text-foreground hover:border-bright-marine hover:text-bright-marine"
                 : "bg-bright-marine text-background"
@@ -37,7 +37,7 @@ export default function FilterBar({
               type="button"
               onClick={() => onTagChange(selectedTag === tag ? "" : tag)}
               aria-pressed={selectedTag === tag}
-              className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 min-w-11 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 selectedTag === tag
                   ? "bg-bright-marine text-background"
                   : "border border-alabaster-grey bg-surface text-foreground hover:border-bright-marine hover:text-bright-marine"
@@ -56,11 +56,11 @@ export default function FilterBar({
             type="button"
             onClick={() => onTagChange("")}
             aria-label={`Remove filter ${selectedTag}`}
-            className="rounded bg-foreground px-2 py-1 text-xs font-semibold text-background transition-colors hover:bg-bright-marine"
+            className="min-h-11 rounded bg-foreground px-3 text-sm font-semibold text-background transition-colors hover:bg-bright-marine"
           >
             {selectedTag} ×
           </button>
-          <button type="button" onClick={onClear} className="rounded text-xs font-semibold text-bright-marine transition-colors hover:underline">
+          <button type="button" onClick={onClear} className="min-h-11 rounded px-2 text-sm font-semibold text-bright-marine transition-colors hover:underline">
             Clear all
           </button>
         </div>

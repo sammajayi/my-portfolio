@@ -103,14 +103,14 @@ export default async function PostPage({ params }: PostPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
       />
       <article className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/blog" className="text-sm font-semibold text-bright-marine hover:text-foreground">
+          <Link href="/blog" className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline hover:text-muted">
             Back to blog
           </Link>
           {isExternal ? (
@@ -118,7 +118,7 @@ export default async function PostPage({ params }: PostPageProps) {
               href={post.url}
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-semibold text-muted hover:text-bright-marine"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-muted underline hover:text-foreground"
             >
               View original
             </a>
@@ -146,12 +146,14 @@ export default async function PostPage({ params }: PostPageProps) {
           <img
             src={post.coverImage}
             alt={post.title}
-            className="mt-10 w-full rounded-lg bg-alabaster-grey"
+            width={1200}
+            height={630}
+            className="mt-10 aspect-[1200/630] h-auto w-full rounded-lg bg-surface object-contain"
           />
         ) : null}
 
         {post.body?.length ? (
-          <div className="prose prose-neutral mt-10 max-w-none">
+          <div className="article-content mt-10 max-w-none text-base leading-8">
             <PortableText value={post.body} />
           </div>
         ) : post.contentHtml ? (
@@ -161,22 +163,21 @@ export default async function PostPage({ params }: PostPageProps) {
           />
         ) : isExternal ? (
           <div className="mt-10 rounded-lg border border-alabaster-grey bg-surface p-6">
-            <h2 className="text-xl font-semibold text-foreground">Full article not available here yet</h2>
+            <h2 className="text-xl font-semibold text-foreground">Read this one on {sourceLabels[post.source]}</h2>
             <p className="mt-3 text-muted">
-              This source is not exposing a clean full article body to the app. Access the article{" "}
+              The full article is on the site where I first published it.{" "}
               <a
                 href={post.url}
                 target="_blank"
                 rel="noreferrer"
                 className="font-semibold text-bright-marine underline"
               >
-                here
+                Open the article
               </a>
-              .
             </p>
           </div>
         ) : (
-          <div className="prose prose-neutral mt-10 max-w-none">
+          <div className="article-content mt-10 max-w-none text-base leading-8">
             <p>
               This sample post is rendering from the local fallback. Add Sanity environment values
               and publish a native post to replace it with CMS content.
@@ -184,6 +185,6 @@ export default async function PostPage({ params }: PostPageProps) {
           </div>
         )}
       </article>
-    </main>
+    </div>
   );
 }

@@ -2,6 +2,8 @@ export type WinEntry = {
   title: string;
   link?: string;
   date?: string;
+  /** Won a prize or bounty; shown larger in the list. */
+  prize?: boolean;
 };
 
 export const wins: WinEntry[] = [
@@ -23,10 +25,12 @@ export const wins: WinEntry[] = [
   {
     title: "ETHGlobal Hackathon Bounty",
     link: "https://ethglobal.com",
+    prize: true,
     date: "2025",
   },
   {
-    title: "Integrating Privy with a Rootstock dApp - Bounty winner",
+    title: "Bounty winner: Integrating Privy with a Rootstock dApp",
+    prize: true,
     link: "https://x.com/sammajayi/status/1981747381679919545?s=20",
     date: "2025",
   },
@@ -36,7 +40,8 @@ export const wins: WinEntry[] = [
     date: "2024",
   },
   {
-    title: "Intro to Rootstock for Beginners - Bounty winner",
+    title: "Bounty winner: Intro to Rootstock for Beginners",
+    prize: true,
     link: "https://x.com/sammajayi/status/1892682411596566932?s=20",
     date: "2024",
   },

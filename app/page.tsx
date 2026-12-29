@@ -1,5 +1,4 @@
 import Link from "next/link";
-import TypewriterEffect from "@/app/components/TypewriterEffect";
 import { projects } from "@/app/data/project";
 import { ProjectList } from "@/components/ProjectCard";
 import BlogSection from "@/components/BlogSection";
@@ -13,14 +12,14 @@ export default async function Home() {
   const posts = await fetchPosts();
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-12 pb-36 sm:px-8 space-y-24">
+    <div className="mx-auto max-w-2xl px-6 py-12 sm:px-8 space-y-24">
       {/* Hero */}
       <section id="hero" className="pt-12 sm:pt-20">
         <p className="font-display text-3xl font-bold text-muted mb-2">
           hey, I&apos;m Samuel.
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
-          <TypewriterEffect />
+          I build products people use, onchain and off.
         </h1>
         <div className="space-y-4 text-base leading-7 text-muted max-w-lg mt-6">
           <p>
@@ -51,9 +50,7 @@ export default async function Home() {
 
       {/* Projects */}
       <section id="projects" className="scroll-mt-24">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-6">
-          Projects
-        </p>
+        <h2 className="mb-6 text-2xl font-bold">Projects</h2>
         <ProjectList projects={projects} />
       </section>
 
@@ -64,7 +61,7 @@ export default async function Home() {
       <WinsSection />
 
       {/* Command Palette Hint */}
-      <section className="flex justify-center pt-4">
+      <section className="flex">
         <CommandPalette />
       </section>
     </div>

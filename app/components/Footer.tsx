@@ -1,37 +1,27 @@
-import React from "react";
-import { ArrowRight02Icon } from "hugeicons-react";
+const links = [
+  { label: "GitHub", href: "https://github.com/sammajayi" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/sammajayi" },
+  { label: "X", href: "https://x.com/sammajayi" },
+  { label: "Email", href: "mailto:samuelajayi554@gmail.com" },
+];
 
-const Footer = () => {
-  const socials = [
-    { label: "GitHub", href: "https://github.com/sammajayi" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/sammajayi" },
-    { label: "Twitter", href: "https://twitter.com/sammajayi" },
-    { label: "Email", href: "mailto:samuelajayi554@gmail.com" },
-  ];
-
+export default function Footer() {
   return (
-    <footer
-      className="mx-auto w-full max-w-5xl border-t border-alabaster-grey px-6 py-10 sm:px-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between items-center justify-center text-center sm:text-left"
-    >
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center">
-        <span className="text-sm font-medium text-foreground">© {new Date().getFullYear()} — <a href="https://x.com/sammajayi" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-bright-marine transition-colors">Samuel Ajayi</a></span>
-      </div>
-      <div className="flex gap-6">
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded text-xs text-muted no-underline hover:text-bright-marine transition-colors duration-200"
-          >
-            {s.label}
-            <ArrowRight02Icon size={14} aria-hidden="true" className="transform -rotate-45" />
-          </a>
+    <footer className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-6 pb-32 pt-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <p className="text-sm text-muted">© {new Date().getFullYear()} Samuel Ajayi</p>
+      <ul className="-mx-2 flex flex-wrap">
+        {links.map(({ label, href }) => (
+          <li key={label}>
+            <a
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-sm text-foreground underline hover:text-muted"
+            >
+              {label}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </footer>
   );
-};
-
-export default Footer;
+}
