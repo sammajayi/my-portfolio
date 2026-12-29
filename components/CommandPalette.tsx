@@ -73,7 +73,7 @@ export function CommandPalette() {
   }, [open]);
 
   const socialCommands: CommandGroup = {
-    title: "CONNECT",
+    title: "Connect",
     items: [
       {
         icon: <Mail01Icon size={18} />,
@@ -88,7 +88,7 @@ export function CommandPalette() {
   };
 
   const navigationCommands: CommandGroup = {
-    title: "GO TO",
+    title: "Go to",
     items: [
       { icon: <Home01Icon size={18} />, label: "Home", shortcut: "G H", href: "/" },
       { icon: <BookOpen01Icon size={18} />, label: "Blog", shortcut: "G B", href: "/blog" },
@@ -114,13 +114,12 @@ export function CommandPalette() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
-        className="inline-flex items-center gap-1.5 rounded text-sm text-muted hover:text-foreground transition-colors"
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-bright-marine px-5 text-base font-semibold text-background transition-colors hover:bg-foreground"
       >
-        Press{" "}
-        <kbd className="px-1.5 py-0.5 text-xs bg-surface border border-alabaster-grey rounded font-mono">
+        Get in touch
+        <kbd className="hidden sm:inline px-1.5 py-0.5 text-xs border border-current rounded font-mono">
           ⌘&nbsp;K
-        </kbd>{" "}
-        to get in touch
+        </kbd>
       </button>
 
       {mounted &&
@@ -180,7 +179,7 @@ export function CommandPalette() {
                     {filteredGroups.map((group) => (
                       <div key={group.title} className="mt-4 first:mt-0">
                         <div className="px-2 mb-2">
-                          <div className="text-xs font-semibold uppercase tracking-wider text-muted">{group.title}</div>
+                          <div className="text-sm font-semibold text-muted">{group.title}</div>
                         </div>
                         {group.items.map((item) => (
                           <PaletteItem key={item.label} {...item} onClose={() => setOpen(false)} />

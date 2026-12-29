@@ -91,7 +91,7 @@ const DockIcon = ({
   const widthSync = useTransform(
     distanceCalc,
     [-distance, 0, distance],
-    [40, magnification, 40]
+    [44, magnification, 44]
   );
 
   const width = useSpring(widthSync, {
@@ -105,7 +105,7 @@ const DockIcon = ({
       ref={ref}
       style={{ width }}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full",
+        "flex aspect-square min-w-11 cursor-pointer items-center justify-center rounded-full",
         className
       )}
       {...props}

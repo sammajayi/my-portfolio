@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { UnifiedPost } from "@/lib/fetchPosts";
-import { sourceLabels, sourceStyles } from "@/lib/postSources";
+import { isOffsite, postHref, sourceLabels, sourceStyles } from "@/lib/postSources";
 
 type PostCardProps = {
   post: UnifiedPost;
@@ -29,19 +29,17 @@ function Highlight({ text, query }: { text: string; query?: string }) {
 }
 
 export default function PostCard({ post, query }: PostCardProps) {
-  const href = `/blog/${encodeURIComponent(post.slug)}`;
+  const offsite = isOffsite(post);
   const cardContent = (
     <>
       <div
-        className="aspect-[16/9] bg-alabaster-grey bg-cover bg-center"
+        className="aspect-[16/9] shrink-0 bg-surface-soft bg-cover bg-center"
         style={{
-          backgroundImage: post.coverImage
-            ? `url(${post.coverImage})`
-            : "linear-gradient(135deg, #000000 0%, #006bb8 48%, #f6f2f8 100%)",
+          backgroundImage: post.coverImage ? `url(${post.coverImage})` : undefined,
         }}
         aria-hidden="true"
       />
-      <div className="flex h-full flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
           <span className={`rounded px-2 py-1 font-semibold ${sourceStyles[post.source]}`}>
             {sourceLabels[post.source]}
@@ -52,6 +50,7 @@ export default function PostCard({ post, query }: PostCardProps) {
             )}
           </time>
           {post.readTime ? <span>{post.readTime}</span> : null}
+          {offsite ? <span className="sr-only">(opens on {sourceLabels[post.source]})</span> : null}
         </div>
 
         <div>
@@ -79,7 +78,10 @@ export default function PostCard({ post, query }: PostCardProps) {
 
   return (
     <article className="group overflow-hidden rounded-lg border border-alabaster-grey bg-surface shadow-sm transition-[transform,border-color,box-shadow] motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 hover:border-bright-marine/40 hover:shadow-xl hover:shadow-black/5">
-      <Link href={href} className="block h-full focus-visible:outline-offset-[-2px]">
+      <Link
+        href={postHref(post)}
+        {...(offsite ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="flex h-full flex-col focus-visible:outline-offset-[-2px]">
         {cardContent}
       </Link>
     </article>

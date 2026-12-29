@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { fetchPosts } from "@/lib/fetchPosts";
+import { isOffsite } from "@/lib/postSources";
 
 const SITE_URL = "https://sammajayi.xyz";
 
@@ -35,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+  const postRoutes: MetadataRoute.Sitemap = posts.filter((post) => !isOffsite(post)).map((post) => ({
     url: `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly",

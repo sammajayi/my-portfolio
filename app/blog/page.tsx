@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import BlogFeed from "@/components/BlogFeed";
+import BlogFeed, { BlogFeedView } from "@/components/BlogFeed";
 import { fetchPosts } from "@/lib/fetchPosts";
 
 export const metadata: Metadata = {
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://sammajayi.xyz/images/my-logo-2.png",
-        width: 512,
-        height: 512,
+        width: 500,
+        height: 500,
         alt: "Samuel Ajayi Blog",
       },
     ],
@@ -42,15 +42,15 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto w-full max-w-6xl px-6 pb-12 pt-10 sm:px-8 sm:pt-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-bright-marine">Blog</p>
-        <h1 className="mt-4 max-w-4xl text-5xl font-semibold leading-tight sm:text-7xl">
-          Notes from ME.
+        <h1 className="max-w-4xl text-5xl font-bold leading-tight sm:text-7xl">
+          Blog
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-          Welcome to my blog, a unified feed of my posts from different platforms. Here, I share insights, tutorials, and stories about software development, engineering, and the tech industry. Whether you&apos;re a fellow developer or just curious about the world of coding, there&apos;s something here for everyone. Dive in and explore my latest thoughts and projects!
+          Guides to building on Rootstock and Midnight, plus notes on software, marketing and business.
         </p>
       </header>
-      <Suspense fallback={null}>
+      {/* The fallback is the unfiltered feed, so posts are in the HTML before JavaScript runs. */}
+      <Suspense fallback={<BlogFeedView posts={posts} />}>
         <BlogFeed posts={posts} />
       </Suspense>
     </div>

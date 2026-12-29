@@ -1,4 +1,4 @@
-import type { PostSource } from "@/lib/fetchPosts";
+import type { PostSource, UnifiedPost } from "@/lib/fetchPosts";
 
 export const sourceLabels: Record<PostSource, string> = {
   sanity: "Sanity",
@@ -15,3 +15,13 @@ export const sourceStyles: Record<PostSource, string> = {
   substack: "bg-[#ff6719] text-black",
   medium: "bg-black text-white ring-1 ring-white/20",
 };
+
+// Hashnode only gives us a summary, so those posts link straight to the original.
+// Dev.to bodies are fetched on the article page, so they stay on this site.
+export function isOffsite(post: UnifiedPost): boolean {
+  return post.source === "hashnode" && !post.contentHtml;
+}
+
+export function postHref(post: UnifiedPost): string {
+  return isOffsite(post) ? post.url : `/blog/${encodeURIComponent(post.slug)}`;
+}

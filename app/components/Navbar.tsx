@@ -44,7 +44,7 @@ export default function Navbar() {
                   href={href}
                   aria-label={label}
                   aria-current={pathname === href ? "page" : undefined}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine ${
                     pathname === href ? "bg-white/12 text-foreground" : "text-muted"
                   }`}
                 >
@@ -56,13 +56,14 @@ export default function Navbar() {
           </DockIcon>
         ))}
 
-        <div className="mx-1 h-4 w-px self-center shrink-0 bg-alabaster-grey" />
+        {/* On phones the social links live in the footer, so every target can be 44px. */}
+        <div className="mx-1 hidden sm:block h-4 w-px self-center shrink-0 bg-alabaster-grey" />
 
         {socialLinks.map(({ label, href, icon: Icon }) => (
-          <DockIcon key={href}>
+          <DockIcon key={href} className="hidden sm:flex">
             <Tooltip>
               <TooltipTrigger asChild>
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} className="flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-foreground transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine">
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-foreground transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine">
                   <Icon size={18} aria-hidden="true" />
                 </a>
               </TooltipTrigger>
