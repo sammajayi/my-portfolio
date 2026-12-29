@@ -14,7 +14,7 @@ const Footer = () => {
       className="mx-auto w-full max-w-5xl border-t border-alabaster-grey px-6 py-10 sm:px-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between items-center justify-center text-center sm:text-left"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center">
-        <span className="text-sm font-medium text-black">© {new Date().getFullYear()} — <a href="https://x.com/sammajayi" target="_blank" rel="noopener noreferrer" className="text-black hover:text-bright-marine transition-colors">Samuel Ajayi</a></span>
+        <span className="text-sm font-medium text-foreground">© {new Date().getFullYear()} — <a href="https://x.com/sammajayi" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-bright-marine transition-colors">Samuel Ajayi</a></span>
       </div>
       <div className="flex gap-6">
         {socials.map((s) => (

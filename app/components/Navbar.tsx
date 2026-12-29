@@ -44,11 +44,9 @@ export default function Navbar() {
                   href={href}
                   aria-label={label}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine"
-                  style={{
-                    color: pathname === href ? "#ffffff" : "rgba(255,255,255,0.5)",
-                    background: pathname === href ? "rgba(255,255,255,0.12)" : undefined,
-                  }}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-marine ${
+                    pathname === href ? "bg-white/12 text-foreground" : "text-muted"
+                  }`}
                 >
                   <Icon size={18} aria-hidden="true" />
                 </Link>

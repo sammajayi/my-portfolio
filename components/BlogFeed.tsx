@@ -52,7 +52,7 @@ export default function BlogFeed({ posts }: BlogFeedProps) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 pb-20 sm:px-8">
-      <div className="rounded-lg border border-alabaster-grey bg-white p-4 shadow-sm">
+      <div className="rounded-lg border border-alabaster-grey bg-surface p-4 shadow-sm">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
           <SearchBar value={searchInput} onChange={setSearchInput} />
           <FilterBar
@@ -79,8 +79,8 @@ export default function BlogFeed({ posts }: BlogFeedProps) {
       </div>
 
       {!filteredPosts.length ? (
-        <div className="mt-10 rounded-lg border border-dashed border-alabaster-grey bg-white px-6 py-16 text-center">
-          <h2 className="text-2xl font-semibold text-black">No results found</h2>
+        <div className="mt-10 rounded-lg border border-dashed border-alabaster-grey bg-surface px-6 py-16 text-center">
+          <h2 className="text-2xl font-semibold text-foreground">No results found</h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
             Try a different keyword or tag.
           </p>

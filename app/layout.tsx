@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
 const SITE_URL = "https://sammajayi.xyz";
 const SITE_TITLE = "Samuel Ajayi";
@@ -54,7 +59,6 @@ export const metadata: Metadata = {
       { url: "/images/favicon_io/favicon.ico" },
     ],
     apple: "/images/favicon_io/apple-touch-icon.png",
-    shortcut: "/images/samuelajayi.svg",
   },
   openGraph: {
     title: SITE_TITLE,
@@ -64,8 +68,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/samuelajayi.png",
-        width: 1200,
-        height: 630,
+        width: 1000,
+        height: 600,
         alt: "Samuel Ajayi",
         type: "image/png",
       },
@@ -100,7 +104,7 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_TITLE,
   url: SITE_URL,
-  jobTitle: "Frontend & Smart Contract Developer",
+  jobTitle: "Software Engineer",
   description: SITE_DESCRIPTION,
   image: `${SITE_URL}/images/samuelajayi.png`,
   sameAs: [
@@ -110,17 +114,31 @@ const personJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_TITLE,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en",
+  author: { "@type": "Person", name: SITE_TITLE, url: SITE_URL },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-ghost-white text-black">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <a
           href="#main"

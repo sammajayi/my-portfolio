@@ -2,24 +2,9 @@
 
 import Link from "next/link";
 import type { UnifiedPost } from "@/lib/fetchPosts";
+import { sourceLabels, sourceStyles } from "@/lib/postSources";
 import BlurFade from "@/components/BlurFade";
 import { ArrowRight02Icon } from "hugeicons-react";
-
-const sourceStyles: Record<string, string> = {
-  sanity: "bg-black text-white",
-  hashnode: "bg-[#2962ff] text-white",
-  devto: "bg-white text-black ring-1 ring-black/10",
-  substack: "bg-[#ff6719] text-white",
-  medium: "bg-[#000000] text-white ring-1 ring-white/10",
-};
-
-const sourceLabels: Record<string, string> = {
-  sanity: "Sanity",
-  hashnode: "Hashnode",
-  devto: "Dev.to",
-  substack: "Substack",
-  medium: "Medium",
-};
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -45,7 +30,7 @@ export default function BlogSection({ posts }: { posts: UnifiedPost[] }) {
           <BlurFade key={`${post.source}-${post.id}`} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
             <Link
               href={`/blog/${encodeURIComponent(post.slug)}`}
-              className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-white p-4 transition-all hover:border-bright-marine/40 hover:bg-surface-soft"
+              className="group flex items-center justify-between rounded-lg border border-alabaster-grey bg-surface p-4 transition-all hover:border-bright-marine/40 hover:bg-surface-soft"
             >
               <div className="flex flex-col gap-1 min-w-0">
                 <div className="flex items-center gap-2 text-xs text-muted">
