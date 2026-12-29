@@ -16,35 +16,26 @@ export default async function Home() {
       {/* Hero */}
       <section id="hero" className="pt-12 sm:pt-20">
         <p className="font-display text-3xl font-bold text-muted mb-2">
-          hey, I&apos;m Samuel.
+          Hey, I’m Samuel.
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl mb-6">
           I build products people use, onchain and off.
         </h1>
         <div className="space-y-4 text-base leading-7 text-muted max-w-lg mt-6">
           <p>
-            I am a software engineer using Solidity, JavaScript, and currently
-            learning Anchor (Rust).
+            I’m a software engineer working in Solidity and JavaScript, mostly
+            on DeFi and privacy, and I’m learning Anchor (Rust). I’ve shipped
+            dApps and won bounties at ETHGlobal, Midnight, Rootstock and
+            Stellar.
           </p>
           <p>
-            My area of focus is in DeFi, Privacy, and the broader Web3
-            ecosystem that promotes the world of possibilities and no barriers.
-            I have shipped dApps and won bounties at ETHGlobal, Midnight,
-            Rootstock, and Stellar.
-          </p>
-          <p>
-            In my previous engagement, I have led Growth and marketing
-            initiatives, and I bring that lens to everything I build. I have
-            written and published a technical article on the Rootstock blog and
-            am currently working on how to break technical stuff into smaller
-            bits with my{" "}
-            <Link href="/blog" className="text-bright-marine hover:underline">
+            I’ve also led growth and marketing, and I bring that lens to
+            everything I build. On my{" "}
+            <Link href="/blog" className="text-bright-marine underline">
               blog
             </Link>
-            .
+            , I break technical topics into smaller pieces.
           </p>
-          <p>Overall, I am actively learning to stay updated in this Agentic world.</p>
-          <p>See you around</p>
         </div>
       </section>
 
